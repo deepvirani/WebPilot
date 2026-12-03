@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: webpilot-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && playwright install --with-deps chromium
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: WEBPILOT_FRONTEND_ORIGINS
+        sync: false

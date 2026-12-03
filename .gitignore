@@ -1,0 +1,24 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# JavaScript dependencies and build output
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.vercel/
+
+# Python virtual environments, caches, and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases and editor/OS files
+*.sqlite
+*.sqlite3
+.DS_Store
+.idea/
+.vscode/
